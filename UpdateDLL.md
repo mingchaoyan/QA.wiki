@@ -10,7 +10,7 @@ DLL 热更的基础是C＃对程序集反射的支持。Unity有[4个编译阶�
 * Assembly-CSharp
 * Assembly-CSharp-Editor
 
-热更主要涉及两个程序集，`Aseembly-CSharp-firstpass`和`Assembly-CSharp`,在我们项目中可以简单认为分别是[Assets/Plugins下的代码和其余代码](http://docs.unity3d.com/Manual/SpecialFolders.html)。把需要做热更的脚本编译进`Assembly-CSharp`，然后在Plugins下的脚本中通过反射加载到`Assembly-CSharp`程序集的入口。
+热更主要涉及两个程序集，`Aseembly-CSharp-firstpass`和`Assembly-CSharp`,在我们项目中可以简单认为分别是[Assets/Plugins下的代码和其余代码](http://docs.unity3d.com/Manual/SpecialFolders.html)。把需要做热更的脚本[编译](http://docs.unity3d.com/Manual/UsingDLL.html)进`Assembly-CSharp`，然后在Plugins下的脚本中通过反射加载到`Assembly-CSharp`程序集的入口。
 
 ### 本地资源
 虽然Unity提供WWW.LoadFromCacheOrDownload 这样的API，但是由于这个操作对程序员透明且还有[另外因素](http://www.xuanyusong.com/archives/2405)，我们采用自己管理资源版本。
@@ -55,4 +55,3 @@ Unity支持从将资源文件[分离到本地](http://docs.unity3d.com/Manual/St
 ## 注意
 * 因为脚本需要热更新，所以Prefab上不能挂脚本，需要动态通过AddComponet添加。
 * [iOS 需要AOT](http://docs.unity3d.com/Manual/ScriptingRestrictions.html)，不支持此方案
-
